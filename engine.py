@@ -6,13 +6,22 @@ class PageChecks(HTMLParser):
         super().__init__()
         self.has_language = False
         self.missing_alt = 0
+        self.template_depth = 0
 
     def handle_starttag(self, tag, attrs):
+        if tag == "template":
+            self.template_depth += 1
+        if self.template_depth:
+            return
         attributes = dict(attrs)
         if tag == "html":
             self.has_language = bool((attributes.get("lang") or "").strip())
-        if tag == "img" and attributes.get("alt") is None:
+        if tag == "img" and "alt" not in attributes:
             self.missing_alt += 1
+
+    def handle_endtag(self, tag):
+        if tag == "template" and self.template_depth:
+            self.template_depth -= 1
 
 
 def evaluate(data, fixture_path):

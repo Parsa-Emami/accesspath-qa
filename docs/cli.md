@@ -10,4 +10,6 @@ Run `python3 check.py <fixture.json>` from the repository or pass the absolute p
 
 The output contains a `findings` array. The negative fixture demonstrates `image_alt_missing`.
 
+The image check reports a missing `alt` attribute. Both `alt` and `alt=""` are present, and the suitability of their values needs manual review. The static parser skips template contents. It does not execute scripts or evaluate a rendered shadow tree.
+
 Run `python3 scripts/benchmark.py` for 100 measured evaluator invocations against the checked-in negative fixture after one warm-up. Results are machine-specific. See R12 before comparing performance across systems.
