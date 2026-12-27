@@ -26,6 +26,17 @@ class EngineTests(unittest.TestCase):
         codes = {item["code"] for item in evaluate(json.loads(fixture.read_text()), fixture)}
         self.assertIn("image_alt_missing", codes)
 
+    def test_alt_presence_distinguishes_decorative_and_missing(self):
+        html = '<html lang="en"><img alt><img alt=""><img alt="Map"><img></html>'
+        self.assertEqual(evaluate({"steps": [{"id": "map", "html": html}]}, None),
+                         [{"code": "image_alt_missing", "step": "map", "count": 1}])
+
+    def test_template_contents_do_not_override_language_or_count_as_images(self):
+        html = ('<html lang="en"><template><template><img></template><img></template>'
+                '<img src="current.png"></html>')
+        self.assertEqual(evaluate({"steps": [{"id": "photo", "html": html}]}, None),
+                         [{"code": "image_alt_missing", "step": "photo", "count": 1}])
+
 
 class CliTests(unittest.TestCase):
     def test_reports_pass(self):
@@ -47,3 +58,12 @@ class CliTests(unittest.TestCase):
             result = cli(fixture)
         self.assertEqual(result.returncode, 2, result.stderr)
         self.assertEqual(json.loads(result.stdout), {"status": "invalid_input", "findings": []})
+
+    def test_inert_template_and_decorative_image_do_not_trigger_cli_finding(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "template.json"
+            path.write_text(json.dumps({"steps": [{"id": "card", "html":
+                '<html lang="en"><template><img></template><img alt></html>'}]}))
+            result = cli(path)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(json.loads(result.stdout), {"status": "ok", "findings": []})
