@@ -1,0 +1,14 @@
+{
+  "name": "accesspath-local-journeys",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "check": "node run.mjs",
+    "test": "node --test run.test.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "4.14.1",
+    "playwright-core": "1.66.1"
+  }
+}

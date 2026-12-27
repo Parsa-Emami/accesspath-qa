@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<title>Route signs</title>
+<main>
+  <h1>Route signs</h1>
+  <img id="sign" width="80" height="80" alt="Blue circle">
+  <button id="next">Next sign</button>
+  <p role="status">Sign 1 of 2</p>
+</main>
+<script>
+  const sign = document.querySelector('#sign');
+  function show(second) {
+    const shape = second ? '<rect width="80" height="80" fill="red"/>' : '<circle cx="40" cy="40" r="40" fill="blue"/>';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80">' + shape + '</svg>';
+    sign.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+    sign.alt = second ? 'Red square' : 'Blue circle';
+    document.querySelector('[role=status]').textContent = second ? 'Sign 2 of 2' : 'Sign 1 of 2';
+  }
+  show(false);
+  document.querySelector('#next').onclick = () => show(sign.alt === 'Blue circle');
+</script>
+</html>

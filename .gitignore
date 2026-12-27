@@ -4,3 +4,4 @@ __pycache__/
 .env.*
 !.env.example
 dist/
+journeys/node_modules/

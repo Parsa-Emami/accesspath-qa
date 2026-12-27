@@ -2,7 +2,7 @@
 
 Track automated accessibility findings and manual review across user journeys.
 
-**Status** Local proof of concept. See the [roadmap](ROADMAP.md) for product acceptance criteria and release status.
+**Status** Local CLI and five synthetic browser journeys. See the [roadmap](ROADMAP.md) for product acceptance criteria and release status.
 
 ## Overview
 
@@ -22,6 +22,12 @@ python3 -m unittest discover -s tests -v
 ```
 
 The second command deliberately exits with status 1 and reports `image_alt_missing`.
+
+## Browser checks
+
+[Run five keyboard journeys and review their accessibility evidence](docs/journeys.md) with Playwright and axe-core. The browser checks use a separate development environment. They keep keyboard traces, automated findings and outstanding human review separate.
+
+## Documentation
 
 - [CLI contract and examples](docs/cli.md)
 - [Architecture](docs/architecture.md) and [threat model](docs/threat-model.md)

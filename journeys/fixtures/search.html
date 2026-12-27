@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<title>Find a stop</title>
+<main>
+  <h1>Find a stop</h1>
+  <form>
+    <label for="query">Stop name</label>
+    <input type="search" id="query">
+    <button id="search">Search</button>
+    <button type="reset" id="clear">Clear</button>
+  </form>
+  <p role="status">2 stops</p>
+  <ul><li>Birch Road</li><li>Elm Street</li></ul>
+</main>
+<script>
+  const query = document.querySelector('#query');
+  const stops = document.querySelectorAll('li');
+  function filter(value) {
+    let count = 0;
+    for (const stop of stops) {
+      stop.hidden = !stop.textContent.toLowerCase().includes(value);
+      if (!stop.hidden) count++;
+    }
+    document.querySelector('[role=status]').textContent = count === 1 ? '1 stop' : count + ' stops';
+  }
+  document.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    filter(query.value.toLowerCase());
+  };
+  document.querySelector('form').onreset = () => {
+    filter('');
+    query.focus();
+  };
+</script>
+</html>
