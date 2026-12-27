@@ -16,7 +16,7 @@ The proof of concept uses Python's standard library and runs locally on syntheti
 | R04 | Product specification | Draft | Define the MVP input, output, acceptance fixtures, compatibility and exit behavior. |
 | R05 | Architecture | Draft | Review trust boundaries, isolation and failure behavior. Record decisions as ADRs. |
 | R06 | Proof of concept | Implemented | Run the local CLI against passing, failing and invalid fixtures. |
-| R07 | Core engine | Planned | Run five local journeys using Playwright and axe-core. Track focus order, screen-reader checks and manual validation separately, and review how rule results map to WCAG 2.2. |
+| R07 | Core engine | Partial | [Five local journeys](docs/journeys.md) cover 15 states and 27 focus checks with Playwright and axe-core. WCAG 2.2 associations are documented. Screen-reader and manual validation remain open. |
 | R08 | CLI / API | Partial | Version the fixture and output contracts. Add upgrade and invalid-input coverage. |
 | R09 | Web workspace | Planned | Ship a local UI only if pilot feedback shows that it improves the evidence triage workflow. |
 | R10 | Integrations | Planned | Add a local adapter around one reference tool with reproducible fixtures and no mandatory paid credentials. |
@@ -33,18 +33,18 @@ The proof of concept uses Python's standard library and runs locally on syntheti
 
 | Priority | Requirement | Evidence and remaining work |
 | --- | --- | --- |
-| P0 | Working software | R06 CLI present; R07 MVP planned |
+| P0 | Working software | R06 CLI and R07 synthetic browser checks available |
 | P0 | OSI license | LICENSE |
 | P0 | Free core and local operation | Standard-library runtime; RULES.md |
 | P0 | Installation and English README | README.md |
 | P0 | Unit tests | Direct engine assertions in tests/ |
 | P0 | Integration tests | CLI with synthetic fixtures; external adapters planned |
-| P0 | End-to-end tests | Process-level proof-of-concept checks; product E2E planned |
+| P0 | End-to-end tests | Five synthetic keyboard journeys with positive and negative controls |
 | P0 | CI/CD | [Initial hosted CI passed](https://github.com/Parsa-Emami/accesspath-qa/actions/runs/45611428747); draft-release workflow committed |
 | P0 | Branch protection | [Active Protect main ruleset](https://github.com/Parsa-Emami/accesspath-qa/rules/28073962) and .github/rulesets/main.json |
 | P0 | Required checks | Local tests and Dependency and secret checks required on main |
 | P0 | Security policy and threat model | SECURITY.md and docs/threat-model.md; private vulnerability reporting enabled |
-| P0 | Dependency scanning | Stdlib inventory and manifest/action pin guard; lockfile advisory scan required when dependencies land |
+| P0 | Dependency scanning | Python import and action pin guard, reviewed browser tool lock and npm audit |
 | P0 | Secret scanning | Pinned Gitleaks ran successfully in hosted CI; local command in RULES.md |
 | P1 | Signed artifacts, SBOM and provenance | Draft release workflow and local artifacts; signing and delivery unverified |
 | P1 | Reproducible benchmark | Local microbenchmark; representative validation planned |

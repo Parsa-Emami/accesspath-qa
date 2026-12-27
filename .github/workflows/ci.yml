@@ -16,6 +16,12 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest discover -s tests -v
+      - name: Test local browser journeys and negative controls
+        working-directory: journeys
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund --include=dev
+          node_modules/.bin/playwright-core install chromium --only-shell
+          npm test
       - run: git show --format= --check HEAD
   supply-chain:
     name: Dependency and secret checks
@@ -27,6 +33,9 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - run: python3 scripts/check_dependencies.py
+      - name: Audit locked browser tools
+        working-directory: journeys
+        run: npm audit --package-lock-only --include=dev --audit-level=low
       - name: Scan reachable Git history
         env:
           GOTOOLCHAIN: go1.25.4

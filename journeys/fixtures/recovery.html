@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<title>Subscribe to route updates</title>
+<main>
+  <h1>Subscribe to route updates</h1>
+  <form novalidate>
+    <label for="email">Email (required)</label>
+    <input id="email" type="email" required aria-describedby="hint" autocomplete="email">
+    <button id="subscribe">Subscribe</button>
+    <p id="hint" role="alert"></p>
+    <p role="status"></p>
+  </form>
+</main>
+<script>
+  document.querySelector('form').onsubmit = event => {
+    event.preventDefault();
+    const email = document.querySelector('#email');
+    const valid = email.validity.valid;
+    email.setAttribute('aria-invalid', String(!valid));
+    document.querySelector('#hint').textContent = valid ? '' : 'Enter an email such as reader@example.test.';
+    document.querySelector('[role=status]').textContent = valid ? 'Subscription saved.' : '';
+    if (!valid) email.focus();
+  };
+</script>
+</html>

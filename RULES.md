@@ -11,7 +11,7 @@
 
 ## Local fallback
 
-Run `python3 -m unittest discover -s tests -v`, `python3 scripts/check_dependencies.py`, and `git diff --check main`. With Go and outbound access to the public module service, run `GOTOOLCHAIN=go1.25.4 go install github.com/zricethezav/gitleaks/v8@v8.30.0` followed by `"$(go env GOPATH)/bin/gitleaks" git --redact --log-opts="--all" .`. Review CI-tool licenses and pins when upgrading them. The scanner and attestation services are release tooling.
+Run `python3 -m unittest discover -s tests -v`, `python3 scripts/check_dependencies.py`, and `git diff --check main`. For [browser journeys](docs/journeys.md), run the documented setup and `npm test` in `journeys/`. The separate advisory check `npm audit --package-lock-only --include=dev --audit-level=low` requires registry access. With Go and outbound access to the public module service, run `GOTOOLCHAIN=go1.25.4 go install github.com/zricethezav/gitleaks/v8@v8.30.0` followed by `"$(go env GOPATH)/bin/gitleaks" git --redact --log-opts="--all" .`. Review CI-tool licenses and pins when upgrading them. The scanner and attestation services are release tooling.
 
 ## GitHub setup
 

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<title>Confirm a route</title>
+<main>
+  <h1>Confirm a route</h1>
+  <button id="review">Review route</button>
+  <dialog aria-labelledby="question">
+    <h2 id="question">Confirm Elm Street?</h2>
+    <button id="cancel" autofocus>Cancel</button>
+    <button id="confirm">Confirm</button>
+  </dialog>
+  <p role="status">No route confirmed.</p>
+</main>
+<script>
+  const dialog = document.querySelector('dialog');
+  document.querySelector('#review').onclick = () => dialog.showModal();
+  document.querySelector('#cancel').onclick = () => dialog.close();
+  document.querySelector('#confirm').onclick = () => {
+    dialog.close();
+    document.querySelector('[role=status]').textContent = 'Elm Street confirmed.';
+  };
+</script>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<title>Route preferences</title>
+<main>
+  <h1>Route preferences</h1>
+  <button id="options" aria-expanded="false" aria-controls="panel">Display options</button>
+  <div id="panel" hidden>
+    <label><input id="large" type="checkbox"> Larger text</label>
+  </div>
+  <a id="skip" href="#summary">Go to summary</a>
+  <p id="summary" role="status">Standard text</p>
+</main>
+<script>
+  const options = document.querySelector('#options');
+  const panel = document.querySelector('#panel');
+  options.onclick = () => {
+    panel.hidden = !panel.hidden;
+    options.setAttribute('aria-expanded', String(!panel.hidden));
+  };
+  document.querySelector('#large').onchange = event => {
+    document.documentElement.style.fontSize = event.target.checked ? '125%' : '100%';
+    document.querySelector('#summary').textContent = event.target.checked ? 'Larger text' : 'Standard text';
+  };
+</script>
+</html>
